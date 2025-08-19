@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hostel Management System</title>
+  <style>
+    /* General Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f6fb;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    nav {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      background: rgba(0, 0, 0, 0.3);
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      color: #fff;
+    }
+
+    nav h1 {
+      font-size: 20px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      transition: all 0.3s ease;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav ul li a:hover {
+      text-decoration: underline;
+    }
+
+    /* Hamburger Button */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+      z-index: 1100;
+    }
+
+    .hamburger div {
+      width: 25px;
+      height: 3px;
+      background: white;
+      transition: all 0.3s ease;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+        url('image.png') no-repeat center/cover;
+      color: #fff;
+      padding-top: 80px;
+    }
+
+    .hero h2 {
+      font-size: 50px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    .hero button {
+      padding: 12px 25px;
+      background: #ff9800;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      color: #fff;
+      transition: 0.3s;
+    }
+
+    .hero button:hover {
+      background: #e68900;
+    }
+
+    /* Leaders & Facilities Section */
+    .leaders {
+      padding: 50px 20px;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .leaders h2 {
+      margin-bottom: 30px;
+      font-size: 28px;
+      color: #333;
+    }
+
+    .leaders-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr); /* 3 cards per row */
+      gap: 20px;
+      justify-items: center;
+    }
+
+    .leader-card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    .leader-card img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      margin-bottom: 15px;
+    }
+
+    .leader-card h3 {
+      margin-bottom: 10px;
+    }
+
+    .leader-card p {
+      margin: 5px 0;
+      font-size: 14px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: transparent;
+      color: #000;
+      margin-top: 40px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .leaders-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 cards per row on medium screens */
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 10px 20px;
+      }
+
+      nav ul {
+        position: fixed;
+        top: 60px;
+        right: -220px;
+        background: rgba(0, 0, 0, 0.9);
+        flex-direction: column;
+        width: 200px;
+        display: flex;
+        padding: 20px;
+        gap: 20px;
+        height: calc(100% - 60px);
+        transition: right 0.3s ease;
+        z-index: 999;
+        border-radius: 0 0 0 10px;
+      }
+
+      nav ul.active {
+        right: 0;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      /* Hamburger animation */
+      .hamburger.toggle div:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+      }
+
+      .hamburger.toggle div:nth-child(2) {
+        opacity: 0;
+      }
+
+      .hamburger.toggle div:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -5px);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h2 {
+        font-size: 35px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .hero button {
+        padding: 10px 20px;
+        font-size: 14px;
+      }
+
+      .leaders-grid {
+        grid-template-columns: 1fr; /* 1 card per row on small screens */
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <h1>🏠 Norbuling Hall</h1>
+    <div class="hamburger" onclick="toggleMenu(this)">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+    <ul id="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#leaders">Leaders</a></li>
+      <li><a href="#facilities">Facilities</a></li>
+      <li><a href="profile.html">Profiles</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <h2>Welcome to Our Hostel</h2>
+    <p>See details of hostel residents, leaders, and their profiles.</p>
+    <button onclick="window.location.href='profile.html'">Go to Profiles</button>
+  </section>
+
+  <!-- Leaders Section -->
+  <section class="leaders" id="leaders">
+    <h2>🏡 Our Resident Leaders & SSO</h2>
+    <div class="leaders-grid">
+      <div class="leader-card">
+        <img src="https://via.placeholder.com/100" alt="Leader 1">
+        <h3>Resident Leader 1</h3>
+        <p><b>Name:</b> Tshering Lhamo</p>
+        <p><b>Course:</b> Bsc in Chemistry (Year 3)</p>
+        <p><b>Room:</b> 9</p>
+        <p><b>Contact:</b> +975-12345678</p>
+      </div>
+      <div class="leader-card">
+        <img src="https://via.placeholder.com/100" alt="Leader 2">
+        <h3>Resident Leader 2</h3>
+        <p><b>Name:</b> Sonam Yangchen</p>
+        <p><b>Course:</b> Bsc Data science and data analytics (Year 3)</p>
+        <p><b>Room:</b> 15</p>
+        <p><b>Contact:</b> +975-17301496</p>
+      </div>
+      <div class="leader-card">
+        <img src="https://via.placeholder.com/100" alt="SSO">
+        <h3>Hostel SSO</h3>
+        <p><b>Name:</b> Tshewang Zangmo</p>
+        <p><b>Office:</b> Dean of student affairs</p>
+        <p><b>Contact:</b> +975-11223344</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Facilities Section -->
+  <section class="leaders" id="facilities">
+    <h2>🏢 Hostel Facilities & Stats</h2>
+    <div class="leaders-grid">
+      <div class="leader-card">
+        <h3>Total Apartments</h3>
+        <p>6</p>
+      </div>
+      <div class="leader-card">
+        <h3>Total Rooms</h3>
+        <p>28</p>
+      </div>
+      <div class="leader-card">
+        <h3>Established Year</h3>
+        <p>2010</p>
+      </div>
+      <div class="leader-card">
+        <h3>Total Fee Collection</h3>
+        <p>Approx. Nu 5,000,000 / year</p>
+      </div>
+      <div class="leader-card">
+        <h3>Total Residents</h3>
+        <p>120</p>
+      </div>
+      <div class="leader-card">
+        <h3>Other Facilities</h3>
+        <p>Study Hall, Recreation Room, Gym, Cafeteria, Wi-Fi</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025-2026 Norbuling Hostel Profile | All rights reserved</p>
+  </footer>
+
+  <script>
+    // Toggle mobile menu and hamburger animation
+    function toggleMenu(hamburger) {
+      const navLinks = document.getElementById('nav-links');
+      navLinks.classList.toggle('active');
+      hamburger.classList.toggle('toggle');
+    }
+  </script>
+
+</body>
+
+</html>
