@@ -1,35 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Apartment Residents</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
 
     body {
       display: flex;
       flex-direction: column;
       min-height: 100vh;
-      background: #e7aaaa;
+      background: linear-gradient(to bottom, #6fa8dc, #d9e6f2);
       color: #333;
       overflow-x: hidden;
     }
 
-    /* Navbar */
     nav {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 15px 50px; background: transparent; /* transparent header */
-      position: fixed; top: 0; left: 0; width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      background: rgba(0, 0, 0, 0.3);
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
       z-index: 1000;
       color: #fff;
     }
-    nav h1 { font-size: 20px; }
-    nav ul { list-style: none; display: flex; gap: 25px; transition: all 0.3s ease; }
-    nav ul li a { color: white; text-decoration: none; font-weight: bold; }
-    nav ul li a:hover { text-decoration: underline; }
 
-    /* Hamburger */
+    nav h1 {
+      font-size: 20px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      transition: all 0.3s ease;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav ul li a:hover {
+      text-decoration: underline;
+    }
+
     .hamburger {
       display: none;
       flex-direction: column;
@@ -37,84 +64,242 @@
       gap: 5px;
       z-index: 1100;
     }
-    .hamburger div { width: 25px; height: 3px; background: white; transition: 0.3s; }
 
-    /* Rotate lines for X */
-    .hamburger.active div:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
-    .hamburger.active div:nth-child(2) { opacity: 0; }
-    .hamburger.active div:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+    .hamburger div {
+      width: 25px;
+      height: 3px;
+      background: white;
+      transition: 0.3s;
+    }
 
-    .main-content { flex: 1; padding: 100px 20px 20px 20px; } /* top padding for fixed navbar */
+    .hamburger.active div:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
 
-    /* Apartment selection cards */
+    .hamburger.active div:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active div:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 100px 20px 20px 20px;
+    }
+
     .apt-selector {
-      display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      margin-bottom: 20px;
+      gap: 10px;
     }
-    .apt-card {
-      background: #4a90e2; color: white;
-      padding: 15px 25px; border-radius: 10px; cursor: pointer;
-      font-weight: bold; transition: 0.3s;
-    }
-    .apt-card:hover, .apt-card.active { background: #357ABD; }
 
-    /* Apartments section */
-    .apartment-section { padding: 20px 0; display: none; }
-    .apartment-header {
-      font-size: 22px; margin-bottom: 20px;
-      background: rgba(74,144,226,0.8); color: white; padding: 10px 15px; border-radius: 8px;
+    .apt-card {
+      flex: 1;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      color: black;
+      padding: 15px 0;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      transition: 0.3s;
     }
+
+    .apt-card:hover,
+    .apt-card.active {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: rgba(255, 255, 255, 0.6);
+    }
+
+    .apartment-section {
+      padding: 20px 0;
+      display: none;
+    }
+
+    .apartment-header {
+      font-size: 22px;
+      margin-bottom: 20px;
+      background: rgba(0, 132, 255, 0.7);
+      color: white;
+      padding: 10px 15px;
+      border-radius: 8px;
+    }
+
     .residents {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 20px;
     }
 
-    /* Resident card */
     .card {
-      background: white; padding: 20px;
-      border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-      text-align: center; transition: 0.3s;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      padding: 20px;
+      border-radius: 12px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      text-align: center;
+      transition: 0.3s;
     }
-    .card:hover { transform: translateY(-5px); }
-    .card img { width: 90px; height: 90px; border-radius: 50%; margin-bottom: 10px; }
-    .card h3 { margin-bottom: 5px; }
-    .card p { font-size: 14px; margin: 4px 0; }
 
-    .btn { display: inline-block; padding: 8px 14px; margin: 6px 5px 0; border: none; border-radius: 8px; cursor: pointer; font-size: 14px; color: white; }
-    .more-btn { background: #ff9800; }
-    .edit-btn { background: #4a90e2; }
-    .btn:hover { opacity: 0.9; }
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 255, 255, 0.6);
+    }
 
-    .hidden { display: none; }
+    .card img {
+      width: 100%;
+      /* Fill full width of the card */
+      aspect-ratio: 4 / 3;
+      /* Keep consistent proportions (change to 1/1 for perfect square) */
+      object-fit: cover;
+      /* Crop to fit without distortion */
+      border-radius: 8px;
+      /* Optional: slight rounding */
+      margin-bottom: 10px;
+      display: block;
+    }
 
-    /* Footer */
+
+
+    .card h3 {
+      margin-bottom: 5px;
+    }
+
+    .card p {
+      font-size: 14px;
+      margin: 4px 0;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 8px 14px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      color: white;
+      background: rgba(0, 132, 255, 0.8);
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: rgba(0, 132, 255, 1);
+    }
+
+    .btn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-grid .btn {
+      width: 100%;
+      padding: 10px;
+      font-size: 13px;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: #74b7f5;
+      /* Solid white background */
+      padding: 20px;
+      border-radius: 12px;
+      width: 400px;
+      max-width: 90%;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      position: relative;
+    }
+
+    .modal-content h4 {
+      margin-bottom: 10px;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      color: #333;
+    }
+
     footer {
       text-align: center;
       padding: 20px;
-      background: transparent; /* transparent footer */
-      color: white;
+      background: transparent;
+      color: #000;
       margin-top: 40px;
     }
 
-    /* Responsive */
     @media (max-width: 768px) {
-      nav { padding: 10px 20px; }
-      nav ul {
-        position: fixed; top: 60px; right: -220px; background: rgba(0,0,0,0.8);
-        flex-direction: column; width: 200px; display: flex; padding: 15px; gap: 20px;
-        height: calc(100% - 60px); transition: right 0.3s ease; border-radius: 0 0 0 10px;
+      nav {
+        padding: 10px 20px;
       }
-      nav ul.active { right: 0; }
-      .hamburger { display: flex; }
+
+      nav ul {
+        position: fixed;
+        top: 60px;
+        right: -220px;
+        background: rgba(255, 255, 255, 0.15);
+        /* Frosted glass effect */
+        backdrop-filter: blur(10px);
+        /* Blurs content behind */
+        -webkit-backdrop-filter: blur(10px);
+        /* Safari support */
+        flex-direction: column;
+        width: 200px;
+        display: flex;
+        padding: 15px;
+        gap: 20px;
+        height: calc(100% - 60px);
+        transition: right 0.3s ease;
+        border-radius: 0 0 0 10px;
+      }
+
+
+      nav ul.active {
+        right: 0;
+      }
+
+      .hamburger {
+        display: flex;
+      }
     }
+
     @media (max-width: 480px) {
-      .apt-card { padding: 10px 18px; font-size: 14px; }
-      .card { padding: 15px; }
+      .apt-card {
+        padding: 10px;
+        font-size: 14px;
+      }
+
+      .card {
+        padding: 15px;
+      }
     }
   </style>
 </head>
-<body>
 
-  <!-- Navbar -->
+<body>
   <nav>
     <h1>🏠 Norbuling Hall</h1>
     <div class="hamburger" onclick="toggleMenu(this)">
@@ -123,15 +308,12 @@
       <div></div>
     </div>
     <ul id="nav-links">
-      <li><a href="home.html">Home</a></li>
+      <li><a href="index.html">Home</a></li>
       <li><a href="profile.html">Profiles</a></li>
     </ul>
   </nav>
 
-  <!-- Main content -->
   <div class="main-content">
-
-    <!-- Apartment selector -->
     <div class="apt-selector">
       <div class="apt-card active" onclick="showApartment(1, this)">Apt 1</div>
       <div class="apt-card" onclick="showApartment(2, this)">Apt 2</div>
@@ -140,25 +322,78 @@
       <div class="apt-card" onclick="showApartment(5, this)">Apt 5</div>
       <div class="apt-card" onclick="showApartment(6, this)">Apt 6</div>
     </div>
-
-    <!-- Apartments container -->
     <div id="apartments"></div>
-
   </div>
 
-  <!-- Footer -->
   <footer>
     <p>© 2025 Hostel Management System | All rights reserved</p>
   </footer>
 
+  <div id="infoModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
   <script>
-    // Toggle mobile menu
     function toggleMenu(elem) {
       elem.classList.toggle('active');
       document.getElementById('nav-links').classList.toggle('active');
     }
 
-    const apartmentData = {1:4, 2:4, 3:5, 4:5, 5:4, 6:5};
+    const apartmentData = { 1: 4, 2: 4, 3: 5, 4: 5, 5: 4, 6: 5 };
+
+// ======== RESIDENTS DATA ========
+const residentsData = {
+  // Apartment 1
+  apt1_res1: {
+    image: "1.png",
+    room: "1",
+    personal: { fullName: "Chimi Wangmo", studentId: "07230094", dob: "2005-07-16", cid: "10606002726", studentContact: "+975-17945075", parentContact: "+975-77351840", email: "chimi.wangmo2005716@gmail.com" },
+    academic: { programme: "Bsc in mathematics", year: 3 },
+    health: { bloodGroup: "B+", medicalConditions: "None" },
+    additional: { hobbies: "Exploring new places", clubs: "ssu, tarayana , democracy", volunteerRoles: "None", quote: "don’t let your mouth write a check that your body can’t cash" }
+  },
+  apt1_res2: { image: "sz.png", room: "2", personal: { fullName: "Sonam Zangmo", studentId: "07240177", dob: "2004-08-04", cid: "10910000310", studentContact: "+975-17324039", parentContact: "+975-17721294", email: "takludaza@gmail.com" }, academic: { programme: "B.Sc Physics", year: 2 }, health: { bloodGroup: "O+", medicalConditions: "gastric ,UTI" }, additional: { hobbies: "Online games", clubs: "Y-Via, Tarayana", volunteerRoles: "Y-via secretary ", quote: "Grow through what you go through." } },
+  apt1_res3: { image: "you.png", room: "3", personal: { fullName: "Chimi Euden ", studentId: "07240127", dob: "2005-04-25", cid: "11104004703", studentContact: "+975-17965834", parentContact: "+975-17944529", email: "chiden3710@gmail.com" }, academic: { programme: "BSc Life science ", year: 2 }, health: { bloodGroup: "O+", medicalConditions: "UTI" }, additional: { hobbies: "Reading and cooking ", clubs: "UN, SSU and Ypeer ", volunteerRoles: "None", quote: "I wished there weren't a wall. love, pyramis." } },
+  apt1_res4: { image: "sari.png", room: "4", personal: { fullName: "Sarita Gurung", studentId: "07230110", dob: "2005-05-03", cid: "10205000198", studentContact: "+975-77787187", parentContact: "+975-77287323", email: "sarigurung1974@gmail.com" }, academic: { programme: "BSc in Mathematics ", year: 2 }, health: { bloodGroup: "O+", medicalConditions: "ulcer " }, additional: { hobbies: "Clicking picture of myself and PUBG ", clubs: "Tarayana, democracy, BYF, cultural unit. ", volunteerRoles: "None", quote: "Don't let others be your weakness!" } },
+
+  // Apartment 2
+  apt2_res1: { image: "sherab.png", room: "5", personal: { fullName: "Sherab Wangmo", studentId: "07230060", dob: "2004-01-18", cid: "10911000031", studentContact: "+975-17798070", parentContact: "+975-17770872", email: "Wangmosherab47@gmail.com" }, academic: { programme: "Bachelor of  Economics and Political Science", year: 3 }, health: { bloodGroup: "AB+", medicalConditions: "None" }, additional: { hobbies: "Online Games, kpop, Movies, Music, and Sleeping. ", clubs: "Art Club and Ypeer. ", volunteerRoles: "None", quote: "still wondering why heaven needed you more than i did. is like really fair??" } },
+  apt2_res2: { image: "images/chimi_wangmo.jpg", room: "6", personal: { fullName: "Choki Wangmo", studentId: "07230025", dob: "2002-02-20", cid: "10811000627", studentContact: "+975-17352997", parentContact: "+975-17397998", email: "Chokiwangmo2002@gmail.com" }, academic: { programme: "Bachelor's Economics and Political Science", year: 3 }, health: { bloodGroup: "A+", medicalConditions: "Migraine, " }, additional: { hobbies: "Drama, anime, reading, music, PUBG", clubs: "Ypeer unit and Art Unit", volunteerRoles: "None", quote: "Facts over fiction." } },
+  apt2_res3: { image: "tashi.png", room: "7", personal: { fullName: "Tashi Lhamo ", studentId: " 07230079", dob: "2002-09-16", cid: "11104001026", studentContact: "+975-17648778", parentContact: "+975-17319986", email: "07230079.sherubtse@rub.edu.bt" }, academic: { programme: "B.Sc DSDA", year: 3 }, health: { bloodGroup: "B+", medicalConditions: "None" }, additional: { hobbies: "Watching dramas ", clubs: "Y-Peer,art club member", volunteerRoles: "None", quote: "love yourself" } },
+  apt2_res4: { image: "pemaz.png", room: "8", personal: { fullName: "Pema Zangmo ", studentId: "07230190", dob: "2004-04-09", cid: "11604001086", studentContact: "+975-17301463", parentContact: "+975-17773076", email: "peymaquinn506@gmail.com" }, academic: { programme: "B.Sc Chemistry", year: 3 }, health: { bloodGroup: "O+", medicalConditions: "None" }, additional: { hobbies: "Reading and music ", clubs: "Art and Y-peer Club Member, Singyekam, GNH, SSV", volunteerRoles: "Class Representative ", quote: "Life is better when you cry a little, laugh a lot, and are thankful for everything you have got!." } },
+
+  // Apartment 3
+  apt3_res1: { image: "tl.png", room: "9", personal: { fullName: "Tshering Lhamo", studentId: "07230199", dob: "2004-08-22", cid: "11516004481", studentContact: "+975-77879129", parentContact: "+975-17876269", email: "Tsheyringlham04@gmail.com" }, academic: { programme: "BSc in Chemistry ", year: 3 }, health: { bloodGroup: "B+", medicalConditions: "None" }, additional: { hobbies: " Dancing and gossiping", clubs: "Tarayana, cultural unit, singye karm,GNH", volunteerRoles: "Resident leader", quote: "Embracing the chaos." } },
+  apt3_res2: { image: "images/chimi_wangmo.jpg", room: "10", personal: { fullName: "Phub Dema", studentId: "07230039", dob: "2003-06-19", cid: "12001001539", studentContact: "+975-17123419", parentContact: "+975-17852359", email: "07230039.sherubtse@rub.edu.bt" }, academic: { programme: "B.Sc  Data Science and Data Analytics", year: 3 }, health: { bloodGroup: "AB+", medicalConditions: "None" }, additional: { hobbies: "Writing, Reading, and Watching Dramas", clubs: "SMS unit", volunteerRoles: "None", quote: "Life is better when you DON'T care!" } },
+  apt3_res3: { image: "images/chimi_wangmo.jpg", room: "10", personal: { fullName: "Chimi Wangmo", studentId: "07230024", dob: "2003-11-25", cid: "10104001287", studentContact: "+975-77413915", parentContact: "+975-17331334", email: "07230024.sherubtse@rub.edu.bt" }, academic: { programme: "Bachelor's Digital Communication and Project Management", year: 3 }, health: { bloodGroup: "B+", medicalConditions: "None" }, additional: { hobbies: "Stargazing, Reading, and Watching Dramas", clubs: "SMS unit, Y-via, Culture Unit", volunteerRoles: "None", quote: "Collect moments, not hatred" } },
+  apt3_res4: { image: "sonamtso.png", room: "11", personal: { fullName: "Sonam Tshomo ", studentId: "07230196", dob: "2003-09-16", cid: "11604000403", studentContact: "+975-17294822", parentContact: "+975-17597998", email: "07230196.sherubtse@rub.edu.bt" }, academic: { programme: "B.Sc Chemistry", year: 3 }, health: { bloodGroup: "A+", medicalConditions: "Allergies and UTI " }, additional: { hobbies: "Watching dramas   and love music", clubs: "Singye Karm, GNH, SSU, Y-Peer, Tarayana and culture ", volunteerRoles: "Karm unit vice coordinator ", quote: "Each Life is a masterpiece" } },
+  apt3_res5: { image: "yeshi.png", room: "12", personal: { fullName: "Yeshi Chezom", studentId: "07230120", dob: "2005-01-28", cid: "10905005940", studentContact: "+975-77657260", parentContact: "+975-77377623", email: "Yeshichezom928@gmail.com " }, academic: { programme: "B.Sc in Mathematics ", year: 3 }, health: { bloodGroup: "O+", medicalConditions: "None" }, additional: { hobbies: "Drama, anime, reading, music, basketball ", clubs: "Ypeer, Social Service Unit, Bhutan Youth Foundation, Tarayana, Sherubtse Media Society and Democracy ", volunteerRoles: "SUPW Vice-coordinator ", quote: " Never give up!" } },
+
+  // Apartment 4
+  apt4_res1: { image: "rinchen.png", room: "13", personal: { fullName: "Rinchen Zangmo", studentId: "07220043", dob: "2002-03-26", cid: "11107006784", studentContact: "+975-17812212", parentContact: "+975-17708651", email: "07220043.sherubtse@rub.edu.bt" }, academic: { programme: "B.Sc  in Statistics", year: 4 }, health: { bloodGroup: "B+", medicalConditions: "Gastritis" }, additional: { hobbies: "Cooking, Watching Korean Dramas, Eating, and Sleeping.", clubs: "Social Service Unit, Health Unit .", volunteerRoles: "None", quote: "Just go with the flow!" } },
+  apt4_res2: { image: "kezo.png", room: "14", personal: { fullName: "Kezang Dema", studentId: "07230050", dob: "2003-10-16", cid: "10808002390", studentContact: "+975-77496647", parentContact: "+975-77429202", email: "kezangdema77496647@gmail.com" }, academic: { programme: " Bachelors in Economics and Political Science", year: 3 }, health: { bloodGroup: "B+", medicalConditions: "None" }, additional: { hobbies: "Playing TT and painting", clubs: "Art and Y-peer Club Member", volunteerRoles: "Art Vice Coordinator", quote: "Keep moving forward" } },
+  apt4_res3: { image: "syy.png", room: "15", personal: { fullName: "Sonam Yangchen", studentId: "07230064", dob: "200411-23", cid: "11105001256", studentContact: "+975-17301496", parentContact: "+975-17467753", email: "sooyanger@gmail.com" }, academic: { programme: "B.Sc DSDA", year: 3 }, health: { bloodGroup: "O+", medicalConditions: "Ulcer" }, additional: { hobbies: "Listening music, coding, and watching drama", clubs: "SSU, Y-peer, and Tarayana unit", volunteerRoles: "Resident leader", quote: "Love Yourself" } },
+  apt4_res4: { image: "sangay.png", room: "16", personal: { fullName: "Sangay Choden ", studentId: "07230195", dob: "2003-04-20", cid: "11001001902", studentContact: "+975-77464632", parentContact: "+975-17908419", email: "07230195.sherubtse@rub.edu.bt" }, academic: { programme: "B.Sc Chemistry", year: 3 }, health: { bloodGroup: "B+", medicalConditions: "None" }, additional: { hobbies: "Watching tiktok", clubs: "Social Service Unit, UN and rovers.", volunteerRoles: "None", quote: "Music inspires." } },
+  apt4_res5: { image: "kwg.png", room: "16", personal: { fullName: "Kesang Wangmo Ghalley ", studentId: "07230154", dob: "2005-01-26", cid: "1303000358", studentContact: "+975-17812334", parentContact: "+975-17679748", email: "kesangwangmog@gmail.com" }, academic: { programme: "B.Sc Physics", year: 2 }, health: { bloodGroup: "O\A+", medicalConditions: "None" }, additional: { hobbies: "Movies and traveling ", clubs: "SSU", volunteerRoles: "None", quote: "Live your life" } },
+
+  // Apartment 5
+  apt5_res1: { image: "tc.jpeg", room: "17", personal: { fullName: "Tshering Choki", studentId: "07230171", dob: "2005-01-05", cid: "10601004577", studentContact: "+975-17871140", parentContact: "+975-17503036", email: "chokitshering700@gmail.com" }, academic: { programme: "Bsc in Physics", year: 3 }, health: { bloodGroup: "O+", medicalConditions: "None" }, additional: { hobbies: "Watching movies and playing games", clubs: " UN, SSU, and BYF Club Member", volunteerRoles: "None", quote: "Think ahead." } },
+  apt5_res2: { image: "wang.png", room: "18", personal: { fullName: "Pema Wangmo", studentId: "07230105", dob: "2003-08-15", cid: "11107007824", studentContact: "+975-17808515", parentContact: "+975-17507544 ", email: "kypin7557@gmail.com" }, academic: { programme: "B.Sc Mathematics ", year: 3 }, health: { bloodGroup: "A+", medicalConditions: "Allergies" }, additional: { hobbies: "Drama, music", clubs: "Social Service Unit, Bhutan Youth Foundation, Tarayana,  and Democracy ", volunteerRoles: "Tarayana Vice-coordinator", quote: "Trust the process" } },
+  apt5_res3: { image: "senam.png", room: "19", personal: { fullName: " senam cheden ", studentId: "07230142", dob: "2004-08-25", cid: "11514005279", studentContact: "+975-77327528", parentContact: "+975-17775226", email: "senamcheden1@gmail.com" }, academic: { programme: "B.Sc life science ", year: 3 }, health: { bloodGroup: "O+", medicalConditions: "None" }, additional: { hobbies: "sleeping and eating ", clubs: "democracy,BYF, SSU, Tarayana, UN , y-via ", volunteerRoles: "Democracy Coordinator", quote: "Knowledge is power." } },
+  apt5_res4: { image: "tandin.png", room: "20", personal: { fullName: "Tandin Dolkar", studentId: "07230198", dob: "2004-05-12", cid: "11508004770", studentContact: "+975-77320575", parentContact: "+975-17882195", email: "tandindolkar7@gmail.com " }, academic: { programme: "B.Sc Chemistry", year: 3 }, health: { bloodGroup: "O+", medicalConditions: "None" }, additional: { hobbies: "Music", clubs: "SSU, tarayana, singye karm, democracy, BYF", volunteerRoles: "SSU vice coordinator ", quote: "stay wild" } },
+
+  // Apartment 6
+  apt6_res1: { image: "kuenga.png", room: "21", personal: { fullName: "Kuemga Choden", studentId: "07240196", dob: "2005-06-28", cid: "11904001831", studentContact: "+975-77459883", parentContact: "+975-77219401", email: "kaceyjjong99@gmail.com" }, academic: { programme: " BSc in Chemistry ", year: 2 }, health: { bloodGroup: "A+", medicalConditions: "Hypothyroidism, Anemia and migraine" }, additional: { hobbies: "Drama, reading manhwas and drawing. ", clubs: "Tarayana, UN, SMS, Ypeer", volunteerRoles: "None", quote: "You can’t be good at everything, but that doesn’t mean you can’t do anything. " } },
+      apt6_res2: { image: "wang.png", room: "21", personal: { fullName: "Tshering Yangden", studentId: "07240211", dob: "2005-11-28", gender: "F", nationality: "Bhutanese", cid: "10906002874", studentContact: "+975-77362560", parentContact: "+975-17432560", email: "tsheringyangdeyy2005@gmail.com" }, academic: { programme: "Bsc in Chemistry ", year: 2 }, health: { bloodGroup: "B+", medicalConditions: "allergy and migraine ", disability: "None" }, additional: { hobbies: "Drama,ML", clubs: "Ypeer,UN,SMS,Tarayana", volunteerRoles: "None", skills: "None", quote: "you are the one who can make yourself happy " } },
+      apt6_res3: { image: "jampel.png", room: "22", personal: { fullName: "Jampel Zangmo", studentId: "07230126", dob: "2003-08-05", gender: "M", nationality: "Bhutanese", cid: "11214002165", studentContact: "+975-17672011", parentContact: "+975-17729327", email: "zjampel0@gmail.com" }, academic: { programme: "B.Sc Life science", year: 3 }, health: { bloodGroup: "O+", medicalConditions: "None", disability: "None" }, additional: { hobbies: "Interacting with people, cooking and listening to music.", clubs: "BYF, UN, SSU, Tarayana, Democracy", volunteerRoles: "BYF coordinator", skills: "Teamwork", quote: "keep moving forward." } },
+      apt6_res4: { image: "galem.png", room: "23", personal: { fullName: "Galey Mo  ", studentId: "07230011", dob: "2002-12-18", gender: "M", nationality: "Bhutanese", cid: "11913001568", studentContact: "+975-17552368", parentContact: "+975-17447045", email: "07230011.sherubtse@rub.edu.bt" }, academic: { programme: "B.Sc DSDA", year: 3 }, health: { bloodGroup: "A+", medicalConditions: "None", disability: "None" }, additional: { hobbies: "Cooking, Watching Korean Dramas", clubs: "Social Service Unit, Tarayana Unit & Y-via.", volunteerRoles: "None", skills: "Singing", quote: "Just go with the flow!" } },
+      apt6_res5: { image: "dechen.png", room: "24", personal: { fullName: "Dechen Pelden", studentId: "07230122", dob: "2004-01-14", gender: "M", nationality: "Bhutanese", cid: "10801003101", studentContact: "+975-77720104", parentContact: "+975-77733648", email: "07230122.sherubtse@rub.edu.bt" }, academic: { programme: "B.Sc Life science", year: 3 }, health: { bloodGroup: "B+", medicalConditions: "None", disability: "None" }, additional: { hobbies: " Listening to music and eating", clubs: "BYF, SSU,Tarayana, and Democracy ", volunteerRoles: "None", skills: "None", quote: "Never give up." } }
+    };
+
+    // ======== GENERATE APARTMENTS & RESIDENTS ========
     const container = document.getElementById("apartments");
 
     for (let apt in apartmentData) {
@@ -171,55 +406,88 @@
 
       for (let i = 1; i <= apartmentData[apt]; i++) {
         let id = `apt${apt}_res${i}`;
+        let res = residentsData[id];
+
+        // Use manual image and room number from the data
+        let imageSrc = res.image || "https://via.placeholder.com/90"; // fallback if image missing
+        let roomNo = res.room; // You can change to res.room if defined manually in residentsData
+
         residentsDiv.innerHTML += `
-          <div class="card" id="${id}">
-            <img src="https://via.placeholder.com/90" alt="Resident">
-            <h3 id="${id}_name">Resident ${i}</h3>
-            <p><b>Room:</b> <span id="${id}_room">A${apt}0${i}</span></p>
-            <div id="${id}_details" class="hidden">
-              <p><b>Contact:</b> <span id="${id}_contact">+975-123456${i}</span></p>
-              <p><b>Email:</b> <span id="${id}_email">resident${i}@hostel.com</span></p>
-              <p><b>Course:</b> <span id="${id}_course">B.Sc. Course ${i}</span></p>
-            </div>
-            <button class="btn more-btn" onclick="toggleDetails('${id}')">More</button>
-            <button class="btn edit-btn" onclick="editResident('${id}')">Edit</button>
-          </div>
-        `;
+      <div class="card" id="${id}">
+        <img src="${imageSrc}" alt="${res.personal.fullName}">
+        <h3>${res.personal.fullName}</h3>
+        <p><b>Room:</b> ${roomNo}</p>
+        <div class="btn-grid">
+          <button class="btn info-btn" onclick="showInfo('${id}', 'personal')">Personal Info</button>
+          <button class="btn info-btn" onclick="showInfo('${id}', 'academic')">Academic Info</button>
+          <button class="btn info-btn" onclick="showInfo('${id}', 'health')">Health & Safety</button>
+          <button class="btn info-btn" onclick="showInfo('${id}', 'additional')">Additional Info</button>
+        </div>
+      </div>
+    `;
       }
 
       section.appendChild(residentsDiv);
       container.appendChild(section);
     }
 
-    // Show Apartment 1 by default
+
     showApartment(1, document.querySelector('.apt-card.active'));
 
     function showApartment(apt, elem) {
       document.querySelectorAll('.apartment-section').forEach(sec => sec.style.display = 'none');
       document.getElementById(`apartment_${apt}`).style.display = 'block';
-      
-      // Highlight selected card
       document.querySelectorAll('.apt-card').forEach(card => card.classList.remove('active'));
-      if(elem) elem.classList.add('active');
+      if (elem) elem.classList.add('active');
     }
 
-    function toggleDetails(id) {
-      document.getElementById(id + "_details").classList.toggle("hidden");
+    function showInfo(id, type) {
+      const resident = residentsData[id];
+      if (!resident) return;
+
+      let content = "";
+      if (type === "personal") {
+        const p = resident.personal;
+        content = `<h4>1. Personal Information</h4>
+      <p><b>Name:</b> ${p.fullName}</p>
+      <p><b>Std_id:</b> ${p.studentId}</p>
+      <p><b>DOB:</b> ${p.dob}</p>
+      <p><b>CID:</b> ${p.cid}</p>
+      <p><b>Contact (Student):</b> ${p.studentContact}</p>
+      <p><b>Contact (Parent):</b> ${p.parentContact}</p>
+      <p><b>Email:</b> ${p.email}</p>`;
+      } else if (type === "academic") {
+        const a = resident.academic;
+        content = `<h4>2. Academic Information</h4>
+      <p><b>Programme:</b> ${a.programme}</p>
+      <p><b>Year:</b> ${a.year}</p>`;
+      } else if (type === "health") {
+        const h = resident.health;
+        content = `<h4>3. Health & Safety Information</h4>
+      <p><b>Blood Group:</b> ${h.bloodGroup}</p>
+      <p><b>Medical Conditions:</b> ${h.medicalConditions}</p>`;
+      } else if (type === "additional") {
+        const ad = resident.additional;
+        content = `<h4>4. Additional Details</h4>
+      <p><b>Hobbies:</b> ${ad.hobbies}</p>
+      <p><b>Club Memberships:</b> ${ad.clubs}</p>
+      <p><b>Volunteer Roles:</b> ${ad.volunteerRoles}</p>
+      <p><b>Quote:</b> "${ad.quote}"</p>`;
+      }
+
+      document.getElementById("modal-body").innerHTML = content;
+      document.getElementById("infoModal").style.display = "flex";
     }
 
-    function editResident(id) {
-      let name = prompt("Enter name:", document.getElementById(id + "_name").innerText);
-      let room = prompt("Enter room:", document.getElementById(id + "_room").innerText);
-      let contact = prompt("Enter contact:", document.getElementById(id + "_contact").innerText);
-      let email = prompt("Enter email:", document.getElementById(id + "_email").innerText);
-      let course = prompt("Enter course:", document.getElementById(id + "_course").innerText);
+    function closeModal() {
+      document.getElementById("infoModal").style.display = "none";
+    }
 
-      if(name) document.getElementById(id + "_name").innerText = name;
-      if(room) document.getElementById(id + "_room").innerText = room;
-      if(contact) document.getElementById(id + "_contact").innerText = contact;
-      if(email) document.getElementById(id + "_email").innerText = email;
-      if(course) document.getElementById(id + "_course").innerText = course;
+    window.onclick = function (event) {
+      const modal = document.getElementById("infoModal");
+      if (event.target === modal) modal.style.display = "none";
     }
   </script>
 </body>
+
 </html>
